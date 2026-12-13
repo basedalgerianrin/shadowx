@@ -16,4 +16,7 @@ constexpr proto::Led kPicture{13, 3, 4, 0, 0, {0, 200, 200}};  // User Picture; 
 // Changing the look while a key is down can leave that key stuck, so wait for this much quiet.
 constexpr uint64_t kSwitchQuietMs = 300;
 
+// Feishin plays either itself or through mpv, depending on its player setting.
+constexpr const wchar_t* kMusicApps[]{L"feishin.exe", L"mpv.exe"};
+
 }  // namespace settings
