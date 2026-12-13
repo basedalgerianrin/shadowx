@@ -123,15 +123,6 @@ bool Keyboard::setLed(const proto::Led& led) {
     return true;
 }
 
-bool Keyboard::setPicture(const proto::Picture& picture) {
-    for (const auto& page : proto::picturePackets(picture)) {
-        if (!send(page)) return false;
-        Sleep(50);
-    }
-    Sleep(200);
-    return true;
-}
-
 bool Keyboard::sendLevels(const proto::Levels32& levels) { return send(proto::musicPacket(levels)); }
 
 std::wstring dataDir() {

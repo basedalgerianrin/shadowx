@@ -25,17 +25,6 @@ void testProtocol() {
     Report music = musicPacket(levels);
     CHECK(music[0] == 0x0D && music[7] == 0xF2 && music[8] == 6 && music[39] == 1 && music[40] == 0);
 
-    Picture pic = gamePicture({1, 14}, {255, 0, 0}, {40, 40, 40});
-    CHECK(pic[0] == 40 && pic[1] == 40 && pic[2] == 40);
-    CHECK(pic[3] == 255 && pic[4] == 0 && pic[5] == 0);
-    CHECK(pic[14 * 3] == 255 && pic[383] == 40);
-
-    auto pages = picturePackets(pic);
-    CHECK(pages.size() == 7);
-    CHECK(pages[2][0] == 0x0C && pages[2][2] == 0x80 && pages[2][3] == 0x01 && pages[2][4] == 2);
-    CHECK(pages[0][8 + 3] == 255);
-    CHECK(pages[6][8] == pic[6 * 56]);
-
     Report saved{};
     saved[0] = 0x87;
     for (int i = 1; i < 8; ++i) saved[i] = static_cast<uint8_t>(i);

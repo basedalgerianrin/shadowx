@@ -9,27 +9,12 @@ bool showIdle(Keyboard& kb) { return kb.setLed(settings::kIdle); }
 bool showTyping(Keyboard& kb) { return kb.setLed(settings::kTyping); }
 bool showMusic(Keyboard& kb) { return kb.setLed(settings::kMusic); }
 
+// The pictures are drawn and saved in the EPOMAKER app; we only choose which one shows.
+// Uploading them from here factory-reset the keyboard, so we never do.
 bool showGame(Keyboard& kb, const Game& game) {
-    proto::Picture picture =
-        proto::gamePicture(game.keys, settings::kGameKeyColour, settings::kGameRestColour);
-
-    // lastpic.bin remembers what is stored on the keyboard, so we rewrite flash only on change.
-    const std::wstring file = dataDir() + L"lastpic.bin";
-    proto::Picture last{};
-    bool same = false;
-    FILE* f = nullptr;
-    if (_wfopen_s(&f, file.c_str(), L"rb") == 0 && f) {
-        same = std::fread(last.data(), 1, last.size(), f) == last.size() && last == picture;
-        std::fclose(f);
-    }
-    if (!same) {
-        if (!kb.setPicture(picture)) return false;
-        if (!kb.dryRun() && _wfopen_s(&f, file.c_str(), L"wb") == 0 && f) {
-            std::fwrite(picture.data(), 1, picture.size(), f);
-            std::fclose(f);
-        }
-    }
-    return kb.setLed(settings::kPicture);
+    proto::Led led = settings::kPicture;
+    led.option = static_cast<uint8_t>(game.slot - 1);
+    return kb.setLed(led);
 }
 
 std::vector<Game> loadGames() {

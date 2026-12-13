@@ -6,13 +6,11 @@ namespace settings {
 
 constexpr proto::Rgb kIdleColour{179, 65, 255};
 constexpr proto::Rgb kEffectColour{165, 60, 255};
-constexpr proto::Rgb kGameKeyColour{255, 0, 0};
-constexpr proto::Rgb kGameRestColour{40, 40, 40};  // below 8 renders unlit
 
 //                              mode speed bright option flags colour
 constexpr proto::Led kIdle{11, 2, 4, 0, 7, kIdleColour};       // Caispring Surging
 constexpr proto::Led kTyping{5, 2, 4, 0, 7, kEffectColour};    // ripple
 constexpr proto::Led kMusic{22, 4, 4, 0, 4, kEffectColour};    // music, levels sent by us
-constexpr proto::Led kPicture{13, 3, 4, 0, 0, {0, 200, 200}};  // the per-key picture
+constexpr proto::Led kPicture{13, 3, 4, 0, 0, {0, 200, 200}};  // User Picture; option picks the slot
 
 }  // namespace settings

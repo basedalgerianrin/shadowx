@@ -23,7 +23,6 @@ public:
     bool query(const proto::Report& request, proto::Report& reply);
 
     bool setLed(const proto::Led& led);
-    bool setPicture(const proto::Picture& picture);
     bool sendLevels(const proto::Levels32& levels);
 
 private:

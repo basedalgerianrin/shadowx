@@ -1,13 +1,11 @@
 #pragma once
 #include <array>
 #include <cstdint>
-#include <vector>
 
 // Bytes the keyboard understands. No Windows code here.
 namespace proto {
 
 using Report = std::array<uint8_t, 64>;
-using Picture = std::array<uint8_t, 384>;  // 128 key slots x R,G,B
 using Levels32 = std::array<uint8_t, 32>;  // music bars, each 0..6
 
 struct Rgb {
@@ -27,9 +25,7 @@ Report ledPacket(const Led& led);
 Report getLedPacket();
 Report idPacket();
 Report restorePacket(const Report& savedReply);
-std::vector<Report> picturePackets(const Picture& picture);
 Report musicPacket(const Levels32& levels);
 uint32_t parseId(const Report& reply);  // 0 if not an identify reply
-Picture gamePicture(const std::vector<int>& keySlots, Rgb keys, Rgb rest);
 
 }  // namespace proto

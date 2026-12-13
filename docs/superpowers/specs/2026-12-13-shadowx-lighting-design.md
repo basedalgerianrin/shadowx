@@ -30,7 +30,7 @@ C++, built with Visual Studio 2022, Windows only, no third-party libraries. Star
 ## Rules
 - The EPOMAKER Driver must be closed; the program talks to the keyboard directly.
 - Lighting settings are written only when the state changes (they are stored in flash).
-- A game's picture is uploaded only if it differs from the last one uploaded.
+- The program never uploads pictures. The user draws them in the EPOMAKER app (User Picture, 3 slots); the program only selects a slot. (Changed 12-13: an upload factory-reset the keyboard, screen included.)
 - Key detection records that a key was pressed, never which one. It is off while a game runs.
 - If the keyboard is unplugged, wait and reconnect, then apply the current state.
 - On exit, set the idle look.
@@ -38,7 +38,7 @@ C++, built with Visual Studio 2022, Windows only, no third-party libraries. Star
 ## Keyboard facts (from research; each to be confirmed during the build)
 - USB 3151:4015, vendor HID interface, 64-byte feature reports with a bit-7 checksum.
 - 0x07 sets mode, speed, brightness, colour. 0x87 reads it back.
-- Mode 5 is ripple, mode 13 shows the still picture uploaded with 0x0C.
+- Mode 5 is ripple, mode 13 shows a saved User Picture; the option value picks the slot (0..2).
 - 0x0D carries music levels.
 - Still unknown: the mode numbers for Caispring Surging and the music effect, and the music level format.
 
@@ -51,7 +51,7 @@ C++, built with Visual Studio 2022, Windows only, no third-party libraries. Star
 ## Limits
 - Keys pressed during music do not light up (tested in the built-in mode: no change).
 - Moving effects take one colour. The stock firmware cannot store a key animation.
-- Uploading a game picture replaces the still picture saved on the keyboard.
+- Games share 3 picture slots, so a shared slot lights every key any of its games uses.
 
 ## Not included
 Screen control (the combined screen animation is uploaded once by hand), custom firmware, a settings window.
