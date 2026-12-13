@@ -20,7 +20,7 @@ public:
     uint64_t msUntilTimeout(uint64_t nowMs) const;
 
 private:
-    static constexpr uint64_t kTypingMs = 30000;
+    static constexpr uint64_t kTypingMs = 15000;
     static constexpr uint64_t kMusicGraceMs = 5000;
 
     uint64_t typingUntil_ = 0;  // times in the past mean "not active"

@@ -10,7 +10,7 @@ One state is shown at a time. The highest one that applies wins.
 |---|---|---|---|---|
 | 1 | Game | A listed game is running | The game closes | Game keys bright red, others dim white (still picture) |
 | 2 | Music | Feishin is playing | Paused or stopped for 5 s | Built-in music effect, brighter purple |
-| 3 | Typing | A key is pressed | 30 s with no key press | Built-in ripple, brighter purple |
+| 3 | Typing | A key is pressed | 15 s with no key press | Built-in ripple, brighter purple |
 | 4 | Idle | Nothing else applies | | Caispring Surging, darker duller purple |
 
 Starting colours, to tune by eye: idle (70, 25, 100); ripple and music (165, 60, 255).

@@ -7,9 +7,9 @@ void testState() {
     CHECK(m.msUntilTimeout(0) == StateMachine::kNoTimeout);  // idle can sleep for good
 
     CHECK(m.update({false, false, true}, 1000) == State::Typing);
-    CHECK(m.msUntilTimeout(1000) == 30000);
-    CHECK(m.update({false, false, false}, 30999) == State::Typing);
-    CHECK(m.update({false, false, false}, 31000) == State::Idle);
+    CHECK(m.msUntilTimeout(1000) == 15000);
+    CHECK(m.update({false, false, false}, 15999) == State::Typing);
+    CHECK(m.update({false, false, false}, 16000) == State::Idle);
 
     CHECK(m.update({false, true, false}, 40000) == State::Music);
     CHECK(m.update({false, true, true}, 41000) == State::Music);    // typing does not interrupt

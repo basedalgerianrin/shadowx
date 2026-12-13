@@ -1011,8 +1011,8 @@ void testState() {
     CHECK(m.update({false, false, false}, 0) == State::Idle);
 
     CHECK(m.update({false, false, true}, 1000) == State::Typing);
-    CHECK(m.update({false, false, false}, 30999) == State::Typing);
-    CHECK(m.update({false, false, false}, 31000) == State::Idle);
+    CHECK(m.update({false, false, false}, 15999) == State::Typing);
+    CHECK(m.update({false, false, false}, 16000) == State::Idle);
 
     CHECK(m.update({false, true, false}, 40000) == State::Music);
     CHECK(m.update({false, true, true}, 41000) == State::Music);    // typing does not interrupt
@@ -1048,7 +1048,7 @@ public:
     State update(const Inputs& in, uint64_t nowMs);
 
 private:
-    static constexpr uint64_t kTypingMs = 30000;
+    static constexpr uint64_t kTypingMs = 15000;
     static constexpr uint64_t kMusicGraceMs = 5000;
 
     bool typed_ = false;
