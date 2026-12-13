@@ -5,6 +5,7 @@
 #include <algorithm>
 #include <cstdio>
 
+#include "../core/settings.h"
 #include "../core/state.h"
 #include "detect.h"
 #include "looks.h"
@@ -62,6 +63,7 @@ int runApp(bool dryRun) {
     bool applied = false;
     bool warned = false;
     uint64_t nextScan = 0;
+    uint64_t lastKey = 0;
 
     while (!keys.shuttingDown()) {
         keys.pump();
@@ -83,10 +85,13 @@ int runApp(bool dryRun) {
         }
 
         keys.setEnabled(game == nullptr);
-        const State state = machine.update({game != nullptr, false, keys.takePress()}, now);
+        const bool pressed = keys.takePress();  // true for releases and repeats too
+        if (pressed) lastKey = now;
+        const State state = machine.update({game != nullptr, false, pressed}, now);
 
-        if (kb.connected() &&
-            (!applied || state != shown || (state == State::Game && game != shownGame))) {
+        const bool changed = !applied || state != shown || (state == State::Game && game != shownGame);
+        const bool safe = changed && now - lastKey >= settings::kSwitchQuietMs && !anyKeyHeld();
+        if (kb.connected() && safe) {
             std::printf("state: %s%s%s\n", stateName(state), game ? " - " : "",
                         game ? game->name.c_str() : "");
             applied = apply(kb, state, game);
@@ -97,7 +102,9 @@ int runApp(bool dryRun) {
         // Sleep until a key press or other message, the stop signal, or the next timer.
         const uint64_t after = GetTickCount64();
         const uint64_t scanIn = nextScan > after ? nextScan - after : 0;
-        const DWORD sleepMs = static_cast<DWORD>(std::min(scanIn, machine.msUntilTimeout(after)));
+        uint64_t wait = std::min(scanIn, machine.msUntilTimeout(after));
+        if (changed && !safe) wait = std::min<uint64_t>(wait, 50);  // a change is waiting for quiet
+        const DWORD sleepMs = static_cast<DWORD>(wait);
         if (MsgWaitForMultipleObjectsEx(1, &stop, sleepMs, QS_ALLINPUT, MWMO_INPUTAVAILABLE) ==
             WAIT_OBJECT_0) {
             break;

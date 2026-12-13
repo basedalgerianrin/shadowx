@@ -14,6 +14,9 @@ struct Scan {
 // Walks the process list once, without building a copy of it.
 Scan scanProcesses(const std::vector<Game>& games);
 
+// Is any key down right now? Only the yes/no leaves this function.
+bool anyKeyHeld();
+
 // Notes that a key was pressed. It never reads which one.
 class KeyWatcher {
 public:

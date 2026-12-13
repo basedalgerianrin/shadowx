@@ -21,6 +21,13 @@ bool sameName(const wchar_t* process, const std::string& exe) {
 
 }  // namespace
 
+bool anyKeyHeld() {
+    for (int key = VK_BACK; key <= 0xFE; ++key) {  // starting at VK_BACK skips mouse buttons
+        if (GetAsyncKeyState(key) & 0x8000) return true;
+    }
+    return false;
+}
+
 Scan scanProcesses(const std::vector<Game>& games) {
     Scan scan{nullptr, false};
     HANDLE snapshot = CreateToolhelp32Snapshot(TH32CS_SNAPPROCESS, 0);

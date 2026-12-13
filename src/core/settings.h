@@ -13,4 +13,7 @@ constexpr proto::Led kTyping{5, 2, 4, 0, 7, kEffectColour};    // ripple
 constexpr proto::Led kMusic{22, 4, 4, 0, 4, kEffectColour};    // music, levels sent by us
 constexpr proto::Led kPicture{13, 3, 4, 0, 0, {0, 200, 200}};  // User Picture; option picks the slot
 
+// Changing the look while a key is down can leave that key stuck, so wait for this much quiet.
+constexpr uint64_t kSwitchQuietMs = 300;
+
 }  // namespace settings
