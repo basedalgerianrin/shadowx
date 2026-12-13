@@ -4,7 +4,7 @@
 // Everything you might want to tune. Rebuild after changing.
 namespace settings {
 
-constexpr proto::Rgb kIdleColour{70, 25, 100};
+constexpr proto::Rgb kIdleColour{179, 65, 255};
 constexpr proto::Rgb kEffectColour{165, 60, 255};
 constexpr proto::Rgb kGameKeyColour{255, 0, 0};
 constexpr proto::Rgb kGameRestColour{40, 40, 40};  // below 8 renders unlit
