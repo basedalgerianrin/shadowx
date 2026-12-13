@@ -65,6 +65,7 @@ int runApp(bool dryRun) {
     static std::array<float, LevelMaker::kWindow> window;
     proto::Levels32 lastBars{};
     bool music = false;
+    DWORD musicProcess = 0;  // the player that was last heard
     uint64_t nextBars = 0;
     uint64_t nextRecordTry = 0;
 
@@ -84,7 +85,9 @@ int runApp(bool dryRun) {
             nextScan = now + kScanMs;
             const Scan scan = scanProcesses(games);
             game = scan.game;
-            music = musicPlaying();
+            const DWORD playing = playingMusicProcess();
+            music = playing != 0;
+            if (music) musicProcess = playing;
             if (!warned && scan.vendorDriver) {
                 std::printf("warning: EPOMAKER Driver is running, quit it from the tray\n");
                 warned = true;
@@ -118,7 +121,8 @@ int runApp(bool dryRun) {
             lastBars = {};
         } else if (now >= nextBars) {
             nextBars = now + kBarsMs;
-            if (!loopback.running() && now >= nextRecordTry && !loopback.start()) {
+            if (loopback.running() && loopback.target() != musicProcess) loopback.stop();
+            if (!loopback.running() && now >= nextRecordTry && !loopback.start(musicProcess)) {
                 nextRecordTry = now + kScanMs;
             }
             loopback.read(window);
