@@ -35,6 +35,12 @@ C++, built with Visual Studio 2022, Windows only, no third-party libraries. Star
 - If the keyboard is unplugged, wait and reconnect, then apply the current state.
 - On exit, set the idle look.
 
+## Power and memory (added 12-13)
+- The run loop sleeps until something happens: a key message, the stop event, or a timer. No 30 ms polling outside music mode.
+- Timers: the state machine reports when the next timeout is due. Game and music are checked about every 2 s.
+- Only music mode ticks fast. Sound capture runs only then.
+- Prefer fixed-size buffers over per-tick allocation.
+
 ## Keyboard facts (from research; each to be confirmed during the build)
 - USB 3151:4015, vendor HID interface, 64-byte feature reports with a bit-7 checksum.
 - 0x07 sets mode, speed, brightness, colour. 0x87 reads it back.

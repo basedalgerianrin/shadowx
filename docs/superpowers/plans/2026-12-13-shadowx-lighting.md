@@ -1096,6 +1096,8 @@ Co-Authored-By: Claude Sonnet 5.5 <noreply@anthropic.com>"
 
 ### Task 5: Run loop with idle, typing and game
 
+> **Changed 12-13 (user asked to save power and memory):** do not use the 30 ms `WaitForSingleObject` loop below. Sleep in `MsgWaitForMultipleObjects` (stop event + window messages) with a timeout of min(`machine.msUntilTimeout(now)`, 2000 ms slow check); 30 ms only while in music. Task 6: fixed arrays and `float` in the level maths, no allocation per tick.
+
 **Files:**
 - Create: `src/win/detect.h`, `src/win/detect.cpp`, `src/win/app.h`, `src/win/app.cpp`
 - Modify: `src/main.cpp`, `games.txt`
