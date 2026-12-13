@@ -37,8 +37,11 @@ bool apply(Keyboard& kb, State state, const Game* game) {
 // A program with no window has no console, so send messages to a log file.
 void logToFileIfHidden() {
     if (GetStdHandle(STD_OUTPUT_HANDLE) != nullptr) return;
-    FILE* ignored = nullptr;
-    _wfreopen_s(&ignored, (dataDir() + L"shadowx.log").c_str(), L"w", stdout);
+    // Not _wfreopen_s: it stops anyone else opening the log while we run.
+#pragma warning(suppress : 4996)
+    if (_wfreopen((dataDir() + L"shadowx.log").c_str(), L"w", stdout)) {
+        std::setvbuf(stdout, nullptr, _IONBF, 0);  // write each line at once
+    }
 }
 
 }  // namespace
