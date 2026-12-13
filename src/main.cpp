@@ -4,6 +4,7 @@
 #include <vector>
 
 #include "core/settings.h"
+#include "win/app.h"
 #include "win/keyboard.h"
 #include "win/looks.h"
 
@@ -84,6 +85,9 @@ int main(int argc, char** argv) {
     }
     const std::string command = args.empty() ? "" : args[0];
 
+    if (command == "run") return runApp(dryRun);
+    if (command == "stop") return stopApp();
+
     Keyboard kb(dryRun);
     if (command == "read" || command == "restore" || command == "set" || command == "levels") {
         if (!kb.open()) {
@@ -98,6 +102,6 @@ int main(int argc, char** argv) {
         }
         return command == "set" ? setCommand(kb, args) : levelsCommand(kb, args);
     }
-    std::printf("usage: shadowx [--dry-run] read | restore | set <look> | levels <mode>\n");
+    std::printf("usage: shadowx [--dry-run] run | stop | read | restore | set <look> | levels <mode>\n");
     return 2;
 }
