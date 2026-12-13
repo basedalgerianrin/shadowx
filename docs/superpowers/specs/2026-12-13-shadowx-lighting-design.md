@@ -23,7 +23,7 @@ C++, built with Visual Studio 2022, Windows only, no third-party libraries. Star
 | state | Picks the state from three yes/no inputs and the time. No Windows code. | nothing |
 | keyboard | Sends lighting commands to the keyboard | Windows HID functions |
 | detect | Reports: game running, music playing, key pressed | process list, Windows audio sessions, Raw Input |
-| audio | Turns PC sound into the levels the music effect needs | WASAPI loopback |
+| audio | Turns PC sound into the levels the music effect needs | WASAPI process loopback: the music player's sound only (Windows 10 2004+) |
 | main | Loop that connects the parts | all of the above |
 | games file | Game process name and its red keys | plain text |
 
