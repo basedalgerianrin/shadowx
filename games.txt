@@ -1,0 +1,12 @@
+# name | exe | keys to light red
+Overwatch          | Overwatch.exe                      | W A S D Space Shift Ctrl Esc Q E R F V H Z Tab
+World of Warcraft  | Wow.exe                            | W A S D Space Shift Ctrl Esc Q E 1 2 3 4 5 6 7 8 9 0 - = Tab M B C Enter
+Valorant           | VALORANT-Win64-Shipping.exe        | W A S D Space Shift Ctrl Esc Q E C X R F G B Z 1 2 3 4 5 Tab
+Counter-Strike 2   | cs2.exe                            | W A S D Space Shift Ctrl Esc R E F G Q B 1 2 3 4 5 Tab
+Fortnite           | FortniteClient-Win64-Shipping.exe  | W A S D Space Shift Ctrl Esc E R F G Q 1 2 3 4 5 Tab M
+Elden Ring         | eldenring.exe                      | W A S D Space Shift Ctrl Esc E F R Q X G Up Down Left Right
+GTA V              | GTA5.exe                           | W A S D Space Shift Ctrl Esc E F Q R V M Z T Tab 1 2 3 4 5 6 7 8 9
+Skyrim             | SkyrimSE.exe                       | W A S D Space Shift Ctrl Esc E R F Q Z T J M I P Tab Alt
+Minecraft (Bedrock)| Minecraft.Windows.exe              | W A S D Space Shift Ctrl Esc E Q F T 1 2 3 4 5 6 7 8 9 Tab
+Minecraft (Java)   | javaw.exe                          | W A S D Space Shift Ctrl Esc E Q F T 1 2 3 4 5 6 7 8 9 Tab
+Warframe           | Warframe.x64.exe                   | W A S D Space Shift Ctrl Esc 1 2 3 4 E R F X V M Tab
